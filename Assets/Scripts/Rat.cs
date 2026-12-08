@@ -1,3 +1,4 @@
+using JetBrains.Annotations;
 using NUnit.Framework;
 using System.Collections;
 using System.Collections.Generic;
@@ -25,6 +26,10 @@ public class Rat : MonoBehaviour
     public bool forceKill;
 
     private Camera playerCam;
+
+    #region Infection
+    public List<IEffect> effects = new List<IEffect>();
+    #endregion
 
     public enum GameStage
     {
@@ -68,12 +73,27 @@ public class Rat : MonoBehaviour
         {
             if (hit.collider.gameObject.tag == "Person" && gameStage == GameStage.Game)
             {
+                #region Base setup
+                float totalDamage = 0;
+                #endregion
+
+                #region Damage calculation
+                totalDamage += damage;
+                #endregion
+
+                #region Infection effects
+                foreach (IEffect effect in effects)
+                {
+                    effect.UseEffect(ref totalDamage, hit.collider.gameObject);
+                }
+                #endregion
+
                 Debug.Log("Hit a person (aka. valid target)");
                 Person person = hit.collider.gameObject.GetComponent<Person>();
                 enemyHpIndicator.gameObject.SetActive(true);
                 Debug.Log("Interrupting all coroutines..");
                 StopAllCoroutines();
-                person.hp -= damage;
+                person.hp -= totalDamage;
                 enemyHpIndicator.rectTransform.sizeDelta = new Vector3(person.hp * 2, enemyHpIndicator.rectTransform.sizeDelta.y);
                 Debug.Log("Starting a new coroutine");
                 StartCoroutine(DisableEnemyHpIndicator());

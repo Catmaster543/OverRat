@@ -12004,7 +12004,7 @@ Transform:
   m_GameObject: {fileID: 1383320804}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 19.017048, y: 27.549171, z: 34.98628}
+  m_LocalPosition: {x: 19.017048, y: 27.54917, z: 34.98628}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -12023,7 +12023,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.RenderPipelines.Core.Runtime::UnityEngine.Rendering.ProbeVolume
   mode: 0
-  size: {x: 129, y: 63.144417, z: 212.9}
+  size: {x: 129, y: 63.144413, z: 212.9}
   overrideRendererFilters: 0
   minRendererVolumeSize: 0.1
   objectLayerMask:
@@ -16068,7 +16068,7 @@ MonoBehaviour:
   effect1Text: {fileID: 779849820}
   effect1TT: {fileID: 126847095}
   player: {fileID: 0}
-  collectTime: 120
+  collectTime: 160
 --- !u!114 &1870728607
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -1,0 +1,12 @@
+using UnityEngine;
+
+public class ShockedEffect : IEffect
+{
+    public string Name => "Shocked";
+    public string Description => "Causes the bitten target to damage people in range";
+    public int Level => 0;
+    public void UseEffect(ref float totalDamage, GameObject obj)
+    {
+
+    }
+}
