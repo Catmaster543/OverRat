@@ -130,6 +130,8 @@ MonoBehaviour:
   walkSpeed: 2
   xpReward: 10
   ratPrefab: {fileID: 1847445143293737154, guid: ef2fc5ab6bff8c44088b084e23d5a3e1, type: 3}
+  defaultMaterial: {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  hitMaterial: {fileID: 2100000, guid: a16ef746ac646a549b02443d871c10a3, type: 2}
 --- !u!114 &1057004752424204176
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -93,7 +93,7 @@ public class Rat : MonoBehaviour
                 enemyHpIndicator.gameObject.SetActive(true);
                 Debug.Log("Interrupting all coroutines..");
                 StopAllCoroutines();
-                person.hp -= totalDamage;
+                StartCoroutine(person.TakeDamage(totalDamage));
                 enemyHpIndicator.rectTransform.sizeDelta = new Vector3(person.hp * 2, enemyHpIndicator.rectTransform.sizeDelta.y);
                 Debug.Log("Starting a new coroutine");
                 StartCoroutine(DisableEnemyHpIndicator());

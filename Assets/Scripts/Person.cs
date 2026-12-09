@@ -1,14 +1,22 @@
+using System.Collections;
+using System.Globalization;
 using UnityEngine;
 
 public class Person : MonoBehaviour
 {
+    [Header("Values")]
     public float hp;
     public float walkSpeed;
     public int xpReward;
 
+    [Header("Scene references")]
     private MainSceneFlipper switcher;
 
+    [Header("References")]
     public GameObject ratPrefab;
+    [SerializeField] private Material defaultMaterial;
+    [SerializeField] private Material hitMaterial;
+
 
     void Start()
     {
@@ -28,5 +36,17 @@ public class Person : MonoBehaviour
             switcher.CheckCompletion();
             Destroy(gameObject);
         }
+    }
+
+    public IEnumerator TakeDamage(float damage)
+    {
+        MeshRenderer meshRenderer = GetComponent<MeshRenderer>();
+        //Material currentMaterial = GetComponent<Material>();
+        
+        meshRenderer.material = hitMaterial;
+        hp -= damage;
+        yield return new WaitForSeconds(0.5f);
+
+        meshRenderer.material = defaultMaterial;
     }
 }

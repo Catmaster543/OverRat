@@ -18,7 +18,7 @@ public class HotTeethEffect : MonoBehaviour, IEffect
         for (int i = 0; i < (Level * 2) + 2; i++)
         {
             yield return new WaitForSeconds(0.7f);
-            targetPerson.hp -= (damage/10) * (Level * 1.5f);            
+            StartCoroutine(targetPerson.TakeDamage((damage / 10) * (Level * 1.5f)));
         }
     }
 }
