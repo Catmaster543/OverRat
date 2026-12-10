@@ -7,6 +7,7 @@ public class HotTeethEffect : MonoBehaviour, IEffect
     public string Name => "Hot teeth";
     public string Description => "Sets the bitten target on fire, causing little damage.";
     public int Level => 0;
+    public float costMult => 1f;
     public void UseEffect(ref float totalDamage, GameObject obj)
     {
         StartCoroutine(TakeFireDamage(totalDamage, obj));
