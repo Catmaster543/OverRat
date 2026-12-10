@@ -11,6 +11,7 @@ TagManager:
   - Ingredient
   - NPC
   - Antenna
+  - SewerManager
   layers:
   - Default
   - TransparentFX

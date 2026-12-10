@@ -49,4 +49,18 @@ public class Person : MonoBehaviour
 
         meshRenderer.material = defaultMaterial;
     }
+
+    public void StartTakeFireDamage(float damage, int level)
+    {
+        StartCoroutine(TakeFireDamage(damage, level));
+    }
+    public IEnumerator TakeFireDamage(float damage, int Level)
+    {
+        Debug.Log("TakingFireDamage");
+        for (int i = 0; i < (Level * 2) + 2; i++)
+        {
+            yield return new WaitForSeconds(0.7f);
+            StartCoroutine(TakeDamage((damage / 10) * (Level * 1.5f)));
+        }
+    }
 }

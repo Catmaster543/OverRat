@@ -21,7 +21,7 @@ public class MainSceneFlipper : MonoBehaviour
     [SerializeField] private TextMeshProUGUI livesText;
     [SerializeField] private GameObject gameUI;
     [SerializeField] private GameObject biteTip;
-    [SerializeField] private TextMeshProUGUI xpText;
+    [SerializeField] public TextMeshProUGUI xpText;
     [SerializeField] private TextMeshProUGUI damageUpgradeText;
     [SerializeField] private TextMeshProUGUI rangeUpgradeText;
     [SerializeField] private GameObject gameOverUI;
@@ -31,8 +31,8 @@ public class MainSceneFlipper : MonoBehaviour
     [SerializeField] private GameObject sacrificalRatsGroup;
     [SerializeField] Animator[] sacrificalRatsAnimator;
     public GameObject lab;
-
     public GameObject[] invSlots = new GameObject[3];
+    [SerializeField] SewerUIController sewerUIController;
 
     [Header("Shared References")]
     public Image enemyHpIndicator;
@@ -71,7 +71,7 @@ public class MainSceneFlipper : MonoBehaviour
             obj.GetComponent<Slot>().switcher = this;
         }
 
-        gameObject.GetComponent<SkyboxManager>().DarkenTheSky();
+        sewerUIController = GameObject.FindGameObjectWithTag("SewerManager").GetComponent<SewerUIController>();
     }
 
     void Update()
@@ -132,6 +132,7 @@ public class MainSceneFlipper : MonoBehaviour
             }
             sacrificalRatsGroup.SetActive(true);
             sacrificalRatsAnimator[livesLeft - 1].SetTrigger("ReadyUp");
+            sewerUIController.Re_set();
             sewerCam.SetActive(true);
             sewerUI.SetActive(true);
             gameUI.SetActive(false);

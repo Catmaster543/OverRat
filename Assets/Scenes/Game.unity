@@ -3861,11 +3861,11 @@ GameObject:
   - component: {fileID: 411715761}
   m_Layer: 5
   m_Name: Sewer Canvas
-  m_TagString: Untagged
+  m_TagString: SewerManager
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &411715757
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -17255,6 +17255,7 @@ MonoBehaviour:
   - {fileID: 71547747}
   - {fileID: 403951488}
   - {fileID: 52384794}
+  sewerUIController: {fileID: 411715761}
   enemyHpIndicator: {fileID: 1061274574}
   playerDamage: 10
   playerRange: 3

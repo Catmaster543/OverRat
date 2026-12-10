@@ -10,16 +10,9 @@ public class HotTeethEffect : MonoBehaviour, IEffect
     public float costMult => 1f;
     public void UseEffect(ref float totalDamage, GameObject obj)
     {
-        StartCoroutine(TakeFireDamage(totalDamage, obj));
+        Person target = obj.GetComponent<Person>();
+        target.StartTakeFireDamage(totalDamage, Level);
     }
 
-    IEnumerator TakeFireDamage(float damage, GameObject obj)
-    {
-        Person targetPerson = obj.GetComponent<Person>();
-        for (int i = 0; i < (Level * 2) + 2; i++)
-        {
-            yield return new WaitForSeconds(0.7f);
-            StartCoroutine(targetPerson.TakeDamage((damage / 10) * (Level * 1.5f)));
-        }
-    }
+
 }

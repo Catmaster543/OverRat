@@ -1,3 +1,4 @@
+using NUnit.Framework.Constraints;
 using System.Collections;
 using TMPro;
 using UnityEngine;
@@ -64,7 +65,7 @@ public class SewerUIController : MonoBehaviour
         {
             Debug.LogError($"IEffect on the gameobject {obj.name} not found!");
         }
-        if (lastInf == obj.GetComponentInChildren<TextMeshProUGUI>().text)
+        if (lastText == obj.GetComponentInChildren<TextMeshProUGUI>())
         {
             if (mainSceneFlipper.playerXp >= CalculateCost(effect.costMult))
             {
@@ -74,6 +75,10 @@ public class SewerUIController : MonoBehaviour
                 Button button = obj.GetComponent<Button>();
                 button.GetComponent<Image>().color = Color.black;
                 button.enabled = false;
+            }
+            else
+            {
+                StartCoroutine(WarnLowBalance());
             }
         }
         else if (lastText != null)
@@ -93,5 +98,21 @@ public class SewerUIController : MonoBehaviour
     float CalculateCost(float costMulti)
     {
         return ((20 * costMulti) * purchasedMult);
+    }
+
+    IEnumerator WarnLowBalance()
+    {
+        Debug.Log("Balance too low");
+        inf_costText.color = Color.red;
+        mainSceneFlipper.xpText.color = Color.red;
+        yield return new WaitForSeconds(0.2f);
+        inf_costText.color = Color.white;
+        mainSceneFlipper.xpText.color = Color.white;
+        yield return new WaitForSeconds(0.2f);
+        inf_costText.color = Color.red;
+        mainSceneFlipper.xpText.color = Color.red;
+        yield return new WaitForSeconds(0.2f);
+        inf_costText.color = Color.white;
+        mainSceneFlipper.xpText.color = Color.white;
     }
 }
