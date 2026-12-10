@@ -65,7 +65,7 @@ public class FirstPersonControler : MonoBehaviour
     {
         if (characterController.isGrounded)
         {
-            if (timeInAir >= 1.5f)
+            if (timeInAir >= 1.1f)
             {
                 Destroy(player.gameObject);
             }
