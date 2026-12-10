@@ -33,6 +33,7 @@ public class MainSceneFlipper : MonoBehaviour
     public GameObject lab;
     public GameObject[] invSlots = new GameObject[3];
     [SerializeField] SewerUIController sewerUIController;
+    [SerializeField] Button playButton;
 
     [Header("Shared References")]
     public Image enemyHpIndicator;
@@ -85,6 +86,9 @@ public class MainSceneFlipper : MonoBehaviour
         if (livesLeft > 0)
         {
             sacrificalRatsAnimator[livesLeft - 1].SetTrigger("Cross");
+            playButton.enabled = false;
+            Color prevColor = playButton.image.color;
+            playButton.image.color = Color.black;
             yield return new WaitForSeconds(1.7f);
             FadeIn();
             yield return new WaitForSeconds(0.9f);
@@ -98,6 +102,8 @@ public class MainSceneFlipper : MonoBehaviour
             rat.effects = playerEffects;
             currentRat = player;
             sewerCam.SetActive(false);
+            playButton.enabled = true;
+            playButton.image.color = prevColor;
             FadeOut();
             yield return new WaitForSeconds(0.9f);
             inventoryPanel.SetActive(false);
