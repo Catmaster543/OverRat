@@ -38,6 +38,7 @@ public class MainSceneFlipper : MonoBehaviour
     public Image enemyHpIndicator;
     public int playerDamage = 10;
     public int playerRange = 3;
+    public List<IEffect> playerEffects = new List<IEffect>();
     public List<GameObject> people;
     public RandomIngredientsSpawner ingredientsSpawner;
     public GameObject infoObj;
@@ -91,8 +92,10 @@ public class MainSceneFlipper : MonoBehaviour
             xpText.gameObject.SetActive(true);
             sewerUI.SetActive(false);
             GameObject player = Instantiate(playerPrefab, playerSpawn.transform.position, playerSpawn.transform.rotation);
-            player.GetComponent<Rat>().switcher = this;
-            player.GetComponent<Rat>().gameStage = gameStage;
+            Rat rat = player.GetComponent<Rat>();
+            rat.switcher = this;
+            rat.gameStage = gameStage;
+            rat.effects = playerEffects;
             currentRat = player;
             sewerCam.SetActive(false);
             FadeOut();

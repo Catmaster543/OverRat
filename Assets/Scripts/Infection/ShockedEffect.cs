@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class ShockedEffect : IEffect
+public class ShockedEffect : MonoBehaviour, IEffect
 {
     public string Name => "Shocked";
     public string Description => "Causes the bitten target to damage people in range";
