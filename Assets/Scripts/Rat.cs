@@ -76,7 +76,7 @@ public class Rat : MonoBehaviour
                 #region Base setup
                 float totalDamage = 0;
                 #endregion
-
+                
                 #region Damage calculation
                 totalDamage += damage;
                 #endregion
