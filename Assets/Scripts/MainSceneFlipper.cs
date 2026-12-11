@@ -71,8 +71,6 @@ public class MainSceneFlipper : MonoBehaviour
         {
             obj.GetComponent<Slot>().switcher = this;
         }
-
-        sewerUIController = GameObject.FindGameObjectWithTag("SewerManager").GetComponent<SewerUIController>();
     }
 
     void Update()

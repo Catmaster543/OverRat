@@ -8,14 +8,16 @@ public class SewerUIController : MonoBehaviour
 {
     [Header("Values")]
     float purchasedMult = 1f;
-    TextMeshProUGUI lastText;
+    IEffect lastEffect;
     string lastInf;
+    InfectionEvoButtonController lastButtonController;
 
     [Header("Scene references")]
     [SerializeField] private GameObject inf_buttonsPanel;
     [SerializeField] private TextMeshProUGUI inf_nameText;
     [SerializeField] private TextMeshProUGUI inf_descText;
     [SerializeField] private TextMeshProUGUI inf_costText;
+    [SerializeField] private GameObject purchaseTextObj;
 
     [Header("References")]
     MainSceneFlipper mainSceneFlipper;
@@ -27,6 +29,7 @@ public class SewerUIController : MonoBehaviour
         inf_nameText.text = null;
         inf_descText.text = null;
         inf_costText.text = null;
+        purchaseTextObj.SetActive(false);
         /*
         Button[] buttons = GetComponentsInChildren<Button>();
         foreach (Button button in buttons)
@@ -65,25 +68,35 @@ public class SewerUIController : MonoBehaviour
         {
             Debug.LogError($"IEffect on the gameobject {obj.name} not found!");
         }
-        if (lastText == obj.GetComponentInChildren<TextMeshProUGUI>())
+        if (lastEffect == effect)
         {
             if (mainSceneFlipper.playerXp >= CalculateCost(effect.costMult))
             {
+                #region Technical part
                 mainSceneFlipper.playerXp -= (int)CalculateCost(effect.costMult);
                 mainSceneFlipper.UpdateXpCounter();
                 mainSceneFlipper.playerEffects.Add(effect);
+                #endregion
+
+                #region Visual part
                 Button button = obj.GetComponent<Button>();
                 button.GetComponent<Image>().color = Color.black;
                 button.enabled = false;
+
+                inf_costText.text = null;
+                inf_descText.text = null;
+                inf_nameText.text = null;
+                purchaseTextObj.SetActive(false);
+                #endregion
             }
             else
             {
                 StartCoroutine(WarnLowBalance());
             }
         }
-        else if (lastText != null)
+        else if (lastEffect != null)
         {
-            lastText.text = lastInf;
+            
         }
 
         inf_nameText.text = effect.Name;
@@ -91,8 +104,25 @@ public class SewerUIController : MonoBehaviour
         inf_costText.text = CalculateCost(effect.costMult).ToString();
 
         lastInf = effect.Name;
-        lastText = obj.GetComponentInChildren<TextMeshProUGUI>();
-        obj.GetComponentInChildren<TextMeshProUGUI>().text = "Purchase?";
+        lastEffect = effect;
+        if (lastButtonController != null)
+        {
+            lastButtonController.DeSelect();
+        }
+        else
+        {
+            Debug.LogError($"{obj.name} is missing the InEButtonController!");
+        }
+        purchaseTextObj.SetActive(true);
+        if (obj.TryGetComponent<InfectionEvoButtonController>(out InfectionEvoButtonController buttonController2))
+        {
+            buttonController2.Select();
+            lastButtonController = buttonController2;
+        }
+        else
+        {
+            Debug.LogError($"{obj.name} is missing the InEButtonController!");
+        }
     }
 
     float CalculateCost(float costMulti)
