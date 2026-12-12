@@ -40,6 +40,7 @@ public class MainSceneFlipper : MonoBehaviour
     public int playerDamage = 10;
     public int playerRange = 3;
     public List<IEffect> playerEffects = new List<IEffect>();
+    public List<IEffect> unlockedEffects = new List<IEffect>();
     public List<GameObject> people;
     public RandomIngredientsSpawner ingredientsSpawner;
     public GameObject infoObj;
@@ -65,6 +66,8 @@ public class MainSceneFlipper : MonoBehaviour
 
     void Start()
     {
+        Debug.Log(unlockedEffects);
+
         uniAnimator.Play("FadeOut");
 
         foreach (GameObject obj in invSlots)
@@ -136,7 +139,7 @@ public class MainSceneFlipper : MonoBehaviour
             }
             sacrificalRatsGroup.SetActive(true);
             sacrificalRatsAnimator[livesLeft - 1].SetTrigger("ReadyUp");
-            sewerUIController.Re_set();
+            sewerUIController.Re_set(unlockedEffects);
             sewerCam.SetActive(true);
             sewerUI.SetActive(true);
             gameUI.SetActive(false);

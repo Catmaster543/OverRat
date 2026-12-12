@@ -27,6 +27,8 @@ public class FountainInteractable : MonoBehaviour, IInteractable
         {
             StartCoroutine(SplashThePlayer());
             player.ShowTipText("SPLASH! You're now soaking wet, amazing...");
+            SlipperySpitEffect effect = gameObject.AddComponent<SlipperySpitEffect>();
+            player.switcher.unlockedEffects.Add(effect);
         }
         if (timesCracked >= 8)
         {

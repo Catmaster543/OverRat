@@ -1,5 +1,7 @@
+using NUnit.Framework;
 using NUnit.Framework.Constraints;
 using System.Collections;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -11,6 +13,7 @@ public class SewerUIController : MonoBehaviour
     IEffect lastEffect;
     string lastInf;
     InfectionEvoButtonController lastButtonController;
+    List<InfectionEvoButtonController> evoButtons = new List<InfectionEvoButtonController>();
 
     [Header("Scene references")]
     [SerializeField] private GameObject inf_buttonsPanel;
@@ -30,10 +33,48 @@ public class SewerUIController : MonoBehaviour
         inf_descText.text = null;
         inf_costText.text = null;
         purchaseTextObj.SetActive(false);
+
+        InfectionEvoButtonController[] buttons = GetComponentsInChildren<InfectionEvoButtonController>();
+        Debug.Log($"Found {buttons}, {buttons.Length}");
+        for (int i = 0; i < buttons.Length; i++)
+        {
+            evoButtons.Add(buttons[i]);
+        }
     }
 
-    public void Re_set()
+    public void Re_set(List<IEffect> unlockedEffects)
     {
+        evoButtons.Clear();
+        InfectionEvoButtonController[] buttons = GetComponentsInChildren<InfectionEvoButtonController>();
+        Debug.Log($"Found {buttons}, {buttons.Length}");
+        for (int i = 0; i < buttons.Length; i++)
+        {
+            evoButtons.Add(buttons[i]);
+        }
+        Debug.Log($"Passed in: {unlockedEffects.Count}");
+        Debug.Log($"EvoButtons present: {evoButtons.Count}");
+        foreach (InfectionEvoButtonController evoButton in evoButtons)
+        {
+            bool found = false;
+            foreach (IEffect effect in unlockedEffects)
+            {
+                if (effect.Name == evoButton.GetComponent<IEffect>().Name)
+                {
+                    evoButton.MakeAvailable();
+                    found = true;
+                }
+            }
+            if (!found)
+            {
+                evoButton.MakeUnavailable();
+            }
+        }
+        
+        if (lastButtonController != null)
+        {
+            lastButtonController.DeSelect();
+        }
+
         mainSceneFlipper = GameObject.FindGameObjectWithTag("SceneManager").GetComponent<MainSceneFlipper>();
         inf_nameText.text = null;
         inf_descText.text = null;

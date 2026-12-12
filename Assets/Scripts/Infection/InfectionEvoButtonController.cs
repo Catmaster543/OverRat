@@ -8,10 +8,14 @@ public class InfectionEvoButtonController : MonoBehaviour
     [SerializeField] Sprite selectedSprite;
     [SerializeField] Sprite purchasedSprite;
 
-    void Start()
+    private void Awake()
     {
         button = GetComponent<Button>();
         defaultSprite = GetComponent<Button>().image.sprite;
+    }
+    void Start()
+    {
+        
     }
 
     public void Select()
@@ -30,9 +34,21 @@ public class InfectionEvoButtonController : MonoBehaviour
         button.enabled = false;
     }
 
-    void MakeUnavailable()
+    public void MakeUnavailable()
     {
+        button = GetComponent<Button>();
+        defaultSprite = GetComponent<Button>().image.sprite;
+
         button.image.color = Color.black;
         button.enabled = false;
+    }
+
+    public void MakeAvailable()
+    {
+        button = GetComponent<Button>();
+        defaultSprite = GetComponent<Button>().image.sprite;
+
+        button.image.color = Color.white;
+        button.enabled = true;
     }
 }
