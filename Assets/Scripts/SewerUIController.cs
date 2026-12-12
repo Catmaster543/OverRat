@@ -30,13 +30,6 @@ public class SewerUIController : MonoBehaviour
         inf_descText.text = null;
         inf_costText.text = null;
         purchaseTextObj.SetActive(false);
-        /*
-        Button[] buttons = GetComponentsInChildren<Button>();
-        foreach (Button button in buttons)
-        {
-            button.onClick.AddListener(() => UpdateInfoPanel(button.gameObject));
-        }
-        */
     }
 
     public void Re_set()
@@ -47,23 +40,17 @@ public class SewerUIController : MonoBehaviour
         inf_costText.text = null;
 
         lastInf = null;
-        /*
-        Button[] buttons = GetComponentsInChildren<Button>();
-        foreach (Button button in buttons)
-        {
-            button.onClick.AddListener(() => UpdateInfoPanel(button.gameObject));
-        }
-        */
     }
 
     void Update()
     {
         
     }
-
+    
     public void UpdateInfoPanel(GameObject obj)
     {
         IEffect effect = obj.GetComponent<IEffect>();
+        bool purchase = false;
         if (effect == null)
         {
             Debug.LogError($"IEffect on the gameobject {obj.name} not found!");
@@ -79,9 +66,15 @@ public class SewerUIController : MonoBehaviour
                 #endregion
 
                 #region Visual part
-                Button button = obj.GetComponent<Button>();
-                button.GetComponent<Image>().color = Color.black;
-                button.enabled = false;
+                if (obj.TryGetComponent<InfectionEvoButtonController>(out InfectionEvoButtonController buttonController3))
+                {
+                    purchase = true;
+                    buttonController3.Purchase();
+                }
+                else
+                {
+                    Debug.LogError($"{obj.name} is missing the InEButtonController! - lil Purchase");
+                }
 
                 inf_costText.text = null;
                 inf_descText.text = null;
@@ -99,9 +92,13 @@ public class SewerUIController : MonoBehaviour
             
         }
 
-        inf_nameText.text = effect.Name;
-        inf_descText.text = effect.Description;
-        inf_costText.text = CalculateCost(effect.costMult).ToString();
+        if (!purchase)
+        {
+            inf_nameText.text = effect.Name;
+            inf_descText.text = effect.Description;
+            inf_costText.text = CalculateCost(effect.costMult).ToString();
+            purchaseTextObj.SetActive(true);
+        }
 
         lastInf = effect.Name;
         lastEffect = effect;
@@ -113,11 +110,15 @@ public class SewerUIController : MonoBehaviour
         {
             Debug.LogError($"{obj.name} is missing the InEButtonController!");
         }
-        purchaseTextObj.SetActive(true);
-        if (obj.TryGetComponent<InfectionEvoButtonController>(out InfectionEvoButtonController buttonController2))
+        
+        if (obj.TryGetComponent<InfectionEvoButtonController>(out InfectionEvoButtonController buttonController2) && !purchase)
         {
             buttonController2.Select();
             lastButtonController = buttonController2;
+        }
+        else if (!purchase)
+        {
+            purchase = false;
         }
         else
         {

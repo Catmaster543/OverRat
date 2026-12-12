@@ -275,6 +275,17 @@ public class MainSceneFlipper : MonoBehaviour
         showingPickUp = false;
     }
 
+    public IEnumerator ShowInfoText(string text)
+    {
+        showingPickUp = true;
+        infoText.text = text;
+        infoObj.GetComponent<Animator>().SetTrigger("PopUp");
+        yield return new WaitForSeconds(1.5f);
+        infoObj.GetComponent<Animator>().SetTrigger("PopOut");
+        yield return new WaitForSeconds(1);
+        showingPickUp = false;
+    }
+
     public void UpdatePickedUpInfo(GameObject ingredient)
     {
         infoText.text = $"Picked up {ingredient.name}"; ;

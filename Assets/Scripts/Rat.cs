@@ -135,6 +135,12 @@ public class Rat : MonoBehaviour
                 Debug.Log("Hit an NPC, starting dialogue.");
                 GameObject.FindGameObjectWithTag("SceneManager").GetComponent<MisterDialogue>().StartDialogue(hit.collider.gameObject.GetComponent<Speaker>().lines, hit.collider.gameObject.GetComponent<Speaker>());
             }
+            else if (hit.collider.gameObject.tag == "Interactable")
+            {
+                Debug.Log("Hit something interactable, interacting with it.");
+                IInteractable interactable = hit.collider.gameObject.GetComponent<IInteractable>();
+                interactable.OnInteract(hit.collider.gameObject, this);
+            }
             else
             {
                 Debug.Log("Hit something else");
@@ -180,6 +186,11 @@ public class Rat : MonoBehaviour
         {
             return false;
         }
+    }
+
+    public void ShowTipText(string text)
+    {
+        StartCoroutine(switcher.ShowInfoText(text));
     }
 
     public void DisableRat()

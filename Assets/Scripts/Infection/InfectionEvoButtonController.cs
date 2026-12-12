@@ -6,6 +6,7 @@ public class InfectionEvoButtonController : MonoBehaviour
     Button button;
     Sprite defaultSprite;
     [SerializeField] Sprite selectedSprite;
+    [SerializeField] Sprite purchasedSprite;
 
     void Start()
     {
@@ -21,5 +22,17 @@ public class InfectionEvoButtonController : MonoBehaviour
     public void DeSelect()
     {
         button.image.sprite = defaultSprite;
+    }
+
+    public void Purchase()
+    {
+        button.image.sprite = purchasedSprite;
+        button.enabled = false;
+    }
+
+    void MakeUnavailable()
+    {
+        button.image.color = Color.black;
+        button.enabled = false;
     }
 }

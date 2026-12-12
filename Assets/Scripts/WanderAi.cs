@@ -13,26 +13,35 @@ public class WanderAi : MonoBehaviour
     private bool isRotatingRight = false;
     private bool isWalking = false;
 
+    private bool freeze = false;
+
     void Update()
     {
-        if (isWandering == false)
+        if (!freeze)
         {
-            StartCoroutine(Wander());
+            if (isWandering == false)
+            {
+                StartCoroutine(Wander());
+            }
+            if (isRotatingRight == true)
+            {
+                //gameObject.GetComponent<Animator>().Play("idle");
+                transform.Rotate(transform.up * Time.deltaTime * rotSpeed);
+            }
+            if (isRotatingLeft == true)
+            {
+                //gameObject.GetComponent<Animator>().Play("idle");
+                transform.Rotate(transform.up * Time.deltaTime * -rotSpeed);
+            }
+            if (isWalking == true)
+            {
+                //gameObject.GetComponent<Animator>().Play("waalk");
+                transform.position += transform.forward * moveSpeed * Time.deltaTime;
+            }
         }
-        if (isRotatingRight == true)
+        else
         {
-            //gameObject.GetComponent<Animator>().Play("idle");
-            transform.Rotate(transform.up * Time.deltaTime * rotSpeed);
-        }
-        if (isRotatingLeft == true)
-        {
-            //gameObject.GetComponent<Animator>().Play("idle");
-            transform.Rotate(transform.up * Time.deltaTime * -rotSpeed);
-        }
-        if (isWalking == true)
-        {
-            //gameObject.GetComponent<Animator>().Play("waalk");
-            transform.position += transform.forward * moveSpeed * Time.deltaTime;
+            StopAllCoroutines();
         }
     }
 
@@ -64,5 +73,12 @@ public class WanderAi : MonoBehaviour
             isRotatingLeft = false;
         }
         isWandering = false;
+    }
+
+    public IEnumerator Freeze(float duration)
+    {
+        freeze = true;
+        yield return new WaitForSeconds(duration);
+        freeze = false;
     }
 }

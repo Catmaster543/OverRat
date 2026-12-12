@@ -12,6 +12,7 @@ TagManager:
   - NPC
   - Antenna
   - SewerManager
+  - Interactable
   layers:
   - Default
   - TransparentFX

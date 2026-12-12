@@ -17,10 +17,13 @@ public class Person : MonoBehaviour
     [SerializeField] private Material defaultMaterial;
     [SerializeField] private Material hitMaterial;
 
+    [Header("Shared references")]
+    public WanderAi wanderAI;
 
     void Start()
     {
         switcher = GameObject.FindGameObjectWithTag("SceneManager").GetComponent<MainSceneFlipper>();
+        wanderAI = GetComponent<WanderAi>();
     }
 
     void Update()
