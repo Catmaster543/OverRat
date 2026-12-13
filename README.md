@@ -67,5 +67,8 @@ Collect ingredients and then bite everyone on the map!
 - Talking to NPCs - Left Mouse Button click
 - Interacting - Left Mouse Button click
 
+### Technicalities
+Made in Unity 6, with C# & lot of time :)
+
 ### AI Usage declaration
 No generative AI has been used, not even in the readme creation, check my lapse, I've got timelapses of me writing this line right here.
