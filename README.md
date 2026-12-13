@@ -41,6 +41,9 @@ In this game, you **play as a rat carrying an uknown disease, that will cause th
   - Also added the interaction cursor based on feedback; when you can interact with something the cursor changes a little to indicate that you can do so based on feedback from friends
 - **Three unique evo upgrades**
   - As I've previously stated, I've added three for now, with each having completely unique effects
+- **Brand new evo upgrades UI**  
+  - It's quite barebones and not super good looking, but it's functional after many fixes
+  - Has three different bg sprites for the upgrades, as well as 3 unique sprites for the evo upgrades
 - **Many bugfixes**
   - Also a decent point here, as I've fixed some serious issues or things that were just annoying, such as fall damage not working sometimes ;)
 - **Aaand much much more!** read through the commits or play to find it all! 
