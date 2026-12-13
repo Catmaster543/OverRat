@@ -5924,7 +5924,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: b120891b1c768c442896c18bfc7c7bee, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 95b394c8b9bf85c49ab8e316b84f0a16, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -6707,7 +6707,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &766370032
 RectTransform:
   m_ObjectHideFlags: 0
@@ -10655,6 +10655,10 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 6459697444325630510, guid: a3a9e7b988498a84681ad29a5e798a0f, type: 3}
+      propertyPath: m_TagString
+      value: Interactable
+      objectReference: {fileID: 0}
     - target: {fileID: 6512510688612296998, guid: a3a9e7b988498a84681ad29a5e798a0f, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 1
@@ -11113,6 +11117,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6459697444325630510, guid: a3a9e7b988498a84681ad29a5e798a0f, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1147830963}
+    - targetCorrespondingSourceObject: {fileID: 6459697444325630510, guid: a3a9e7b988498a84681ad29a5e798a0f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1147830964}
     - targetCorrespondingSourceObject: {fileID: -2841695311940077995, guid: a3a9e7b988498a84681ad29a5e798a0f, type: 3}
       insertIndex: -1
       addedObject: {fileID: 842664486}
@@ -11818,6 +11825,18 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.0139999995, y: 0.013999998, z: 0.013999997}
   m_Center: {x: -0.000000014901161, y: 0, z: 0}
+--- !u!114 &1147830964
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1147830959}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ab03d7d339ab2bd4587024ee6ddee56c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PCInteractable
 --- !u!1001 &1148382379
 PrefabInstance:
   m_ObjectHideFlags: 0
