@@ -28,33 +28,22 @@ In this game, you **play as a rat carrying an uknown disease, that will cause th
 - **Game ending conditions and menus for them** - if you run out of lives, you'll get the game over menu. If you manage to bite every person that has been spawned in you win!
 
 ## Latest added features (what was added this update?)
-### Reach the peak update
-- **Big map improvements!**
-  - Added a few extra buildings
-  - Added windows to some buildings
-  - Added roofs to all houses on the map
-  - Added almost full interior of one of the rooms
-  - Added antenna to one of the houses
-  - Fixed the map's scale of certain objects, like the trees for example
-- **Added the first puzzle**
-  - Reason for making of one of the new houses interiors
-  - Mainly parkour, should be doable in the newly extended collect time
-- **New antenna cutscene**
-  - Don't stand near the antenna, that's all I'll tell you
-- **2 New ingredients**
-  - **The rock** - yeah it's a rock, what did you expect?
-  - **The leaf** - found under trees surprisingl
-- **Effects on ingredients**
-  - Ingredients can now have their own effects, which can modify their (for example) damage values
-  - First test effect is already in-game, try to find it!
-  - Added showing of effect icons to the inventory, so you know if you have an effect on an item or not
-- **Results screen**
-  - A super simple screen shown after the brewing cutscene that shows you damage and effects for now
-- **Added rat spawning from killed enemies**
-  - Now when you bite someone to death, a rat shall appear in their place. (Sometimes the rat spawns underground for some reason, not sure why it's not working)
-- **Added fall damage**
-  - I'm sorry, it had to be done. When you jumped from the roof of a building, just landing and being able to continue normally just doesn't make much sense.
-- **And so much more!** - be sure to read through my commits in case I missed anything here :)
+- **Infection Evolution upgrades**
+  - A **complete overhaul** to the previous boring and plain "upgrade damage & upgrade range" buttons.
+  - Currently three are present in-game, all unlockable
+  - Each does unique thing
+- **Evo upgrades unlocking**
+  - To make it a little more interesting, you first need to complete some sort of action to unlock the evo upgrades
+  - Mostly consist of interacting with things in-game
+  - All three evo upgrades have their own unique way to unlock them
+- **Interactible items & interaction cursor**
+  - Items/objects can now be interacted with, which is how you can unlock the new evo upgrades
+  - Also added the interaction cursor based on feedback; when you can interact with something the cursor changes a little to indicate that you can do so based on feedback from friends
+- **Three unique evo upgrades**
+  - As I've previously stated, I've added three for now, with each having completely unique effects
+- **Many bugfixes**
+  - Also a decent point here, as I've fixed some serious issues or things that were just annoying, such as fall damage not working sometimes ;)
+- **Aaand much much more!** read through the commits or play to find it all! 
 
 ## Planned features
 - Proper models for people
@@ -62,7 +51,6 @@ In this game, you **play as a rat carrying an uknown disease, that will cause th
 - Proper models for the environment
 - Entire graphics-side overhaul
 - Deratizators chasing you down after you openly bite someone
-- Complete upgrades overhaul to match the infection theme closer
 - And much much more!
 
 ## Your goal
@@ -74,6 +62,7 @@ Collect ingredients and then bite everyone on the map!
 - Biting - Left Mouse Button click
 - Grabbing - Left Mouse Button click
 - Talking to NPCs - Left Mouse Button click
+- Interacting - Left Mouse Button click
 
 ### AI Usage declaration
-No generative AI has been used.
+No generative AI has been used, not even in the readme creation, check my lapse, I've got timelapses of me writing this line right here.
