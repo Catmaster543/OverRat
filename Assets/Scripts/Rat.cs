@@ -15,6 +15,7 @@ public class Rat : MonoBehaviour
     public float range;
     public float biteCd;
     private Ray ray;
+    private Ray intRay;
 
     private float clocker;
     private bool biteTipActive = true;
@@ -26,6 +27,8 @@ public class Rat : MonoBehaviour
     public bool forceKill;
 
     private Camera playerCam;
+
+    float interactClocker = 0f;
 
     #region Infection
     public List<IEffect> effects = new List<IEffect>();
@@ -48,6 +51,15 @@ public class Rat : MonoBehaviour
     void Update()
     {
         clocker += Time.deltaTime;
+        interactClocker += Time.deltaTime;
+
+        if (interactClocker >= 0.2f)
+        {
+            intRay = Camera.main.ViewportPointToRay(new Vector3(0.5f, 0.5f));
+            CheckForInteractions();
+            interactClocker = 0f;
+        }
+
     }
 
     public void Bite()
@@ -63,6 +75,25 @@ public class Rat : MonoBehaviour
             clocker = 0;
             ray = Camera.main.ViewportPointToRay(new Vector3(0.5f, 0.5f));
             CheckForCollisions();
+        }
+    }
+
+    void CheckForInteractions()
+    {
+        if (Physics.Raycast(intRay, out RaycastHit hit, range))
+        {
+            if (hit.collider.gameObject.tag == "Person" && gameStage == GameStage.Game || hit.collider.gameObject.tag == "Ingredient" && gameStage == GameStage.PreGame || hit.collider.gameObject.tag == "NPC" || hit.collider.gameObject.tag == "Interactable")
+            {
+                switcher.SetCursor(true);
+            }
+            else
+            {
+                switcher.SetCursor(false);
+            }
+        }
+        else
+        {
+            switcher.SetCursor(false);
         }
     }
 

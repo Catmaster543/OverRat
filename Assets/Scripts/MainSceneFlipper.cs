@@ -34,6 +34,9 @@ public class MainSceneFlipper : MonoBehaviour
     public GameObject[] invSlots = new GameObject[3];
     [SerializeField] SewerUIController sewerUIController;
     [SerializeField] Button playButton;
+    public Image cursor;
+    public Sprite regCursorSprite;
+    public Sprite interactCursorSprite;
 
     [Header("Shared References")]
     public Image enemyHpIndicator;
@@ -325,6 +328,18 @@ public class MainSceneFlipper : MonoBehaviour
     public void ResultsConfirmClick()
     {
         lab.GetComponent<Animator>().SetTrigger("ExitResults");
+    }
+
+    public void SetCursor(bool interact)
+    {
+        if (interact)
+        {
+            cursor.sprite = interactCursorSprite;
+        }
+        else
+        {
+            cursor.sprite = regCursorSprite;
+        }
     }
 
     public void ReturnToMainMenu()
