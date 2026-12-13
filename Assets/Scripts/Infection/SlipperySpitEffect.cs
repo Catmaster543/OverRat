@@ -8,6 +8,6 @@ public class SlipperySpitEffect : MonoBehaviour, IEffect
     public float costMult => 1.2f;
     public void UseEffect(ref float damage, GameObject obj)
     {
-        StartCoroutine(obj.GetComponent<WanderAi>().Freeze(2 * (1.5f * Level)));
+        obj.GetComponent<WanderAi>().Freeze(2 * (1.5f * Level));
     }
 }

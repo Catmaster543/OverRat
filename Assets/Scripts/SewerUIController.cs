@@ -23,7 +23,7 @@ public class SewerUIController : MonoBehaviour
     [SerializeField] private GameObject purchaseTextObj;
 
     [Header("References")]
-    MainSceneFlipper mainSceneFlipper;
+    [SerializeField] MainSceneFlipper mainSceneFlipper;
     
     void Start()
     {
@@ -58,14 +58,30 @@ public class SewerUIController : MonoBehaviour
             bool found = false;
             foreach (IEffect effect in unlockedEffects)
             {
-                if (effect.Name == evoButton.GetComponent<IEffect>().Name)
+                if (effect.Name == evoButton.GetComponent<IEffect>().Name && !mainSceneFlipper.playerEffects.Contains(effect))
                 {
-                    evoButton.MakeAvailable();
-                    found = true;
+                    Debug.Log($"Found {evoButton} in {effect}");
+                    bool found2 = false;
+                    foreach (IEffect effect2 in mainSceneFlipper.playerEffects)
+                    {
+                        if (effect2.Name == effect.Name)
+                        {
+                            Debug.Log($"Player already has {effect}.");
+                            found2 = true;
+                        }
+                    }
+                    if (!found2)
+                    {
+                        Debug.Log($"{effect} is not already on player and fits.");
+                        evoButton.MakeAvailable();
+                        evoButton.DeSelect();
+                        found = true;
+                    }
                 }
             }
             if (!found)
             {
+                Debug.Log($"{evoButton} not found => is not unlocked.");
                 evoButton.MakeUnavailable();
             }
         }
@@ -157,7 +173,7 @@ public class SewerUIController : MonoBehaviour
             buttonController2.Select();
             lastButtonController = buttonController2;
         }
-        else if (!purchase)
+        else if (purchase)
         {
             purchase = false;
         }

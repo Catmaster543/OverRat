@@ -42,6 +42,7 @@ public class WanderAi : MonoBehaviour
         else
         {
             StopAllCoroutines();
+            isWandering = false;
         }
     }
 
@@ -75,7 +76,11 @@ public class WanderAi : MonoBehaviour
         isWandering = false;
     }
 
-    public IEnumerator Freeze(float duration)
+    public void Freeze(float duration)
+    {
+        StartCoroutine(FreezeCoro(duration));
+    }
+    public IEnumerator FreezeCoro(float duration)
     {
         freeze = true;
         yield return new WaitForSeconds(duration);
