@@ -257,7 +257,7 @@ MonoBehaviour:
         elementCount: 16
       - offset: 868352
         elementCount: 5
-    m_Asset: {fileID: 4900000, guid: fb45495512d12504b8af07f7672407ee, type: 3}
+    m_Asset: {fileID: 0}
   scenarios:
     m_Keys:
     - Default
@@ -296,7 +296,7 @@ MonoBehaviour:
             elementCount: 16
           - offset: 13893632
             elementCount: 5
-        m_Asset: {fileID: 4900000, guid: d71b65ebee7662f4988e31d49c01edb0, type: 3}
+        m_Asset: {fileID: 0}
       cellOptionalDataAsset:
         m_AssetGUID: e9fb1f6a80c87e643a15b5c6bc48ffea
         m_StreamableAssetPath: APVStreamingAssets\988580e0b0cc435468d0883795ae76bd\e9fb1f6a80c87e643a15b5c6bc48ffea.bytes
@@ -330,7 +330,7 @@ MonoBehaviour:
             elementCount: 16
           - offset: 13893632
             elementCount: 5
-        m_Asset: {fileID: 4900000, guid: e9fb1f6a80c87e643a15b5c6bc48ffea, type: 3}
+        m_Asset: {fileID: 0}
       cellProbeOcclusionDataAsset:
         m_AssetGUID: 8edd5faec868e0b4ba5499de19d8563d
         m_StreamableAssetPath: APVStreamingAssets\988580e0b0cc435468d0883795ae76bd\8edd5faec868e0b4ba5499de19d8563d.bytes
@@ -364,7 +364,7 @@ MonoBehaviour:
             elementCount: 16
           - offset: 3473408
             elementCount: 5
-        m_Asset: {fileID: 4900000, guid: 8edd5faec868e0b4ba5499de19d8563d, type: 3}
+        m_Asset: {fileID: 0}
   cellBricksDataAsset:
     m_AssetGUID: 2a6919130e8af4a408111d733f352464
     m_StreamableAssetPath: APVStreamingAssets\988580e0b0cc435468d0883795ae76bd\2a6919130e8af4a408111d733f352464.bytes
@@ -398,7 +398,7 @@ MonoBehaviour:
         elementCount: 2033
       - offset: 209648
         elementCount: 604
-    m_Asset: {fileID: 4900000, guid: 2a6919130e8af4a408111d733f352464, type: 3}
+    m_Asset: {fileID: 0}
   cellSupportDataAsset:
     m_AssetGUID: d14cbe3c86db08747ab0f75ff32e5c53
     m_StreamableAssetPath: APVStreamingAssets\988580e0b0cc435468d0883795ae76bd\d14cbe3c86db08747ab0f75ff32e5c53.bytes
@@ -432,7 +432,7 @@ MonoBehaviour:
         elementCount: 16
       - offset: 27787264
         elementCount: 5
-    m_Asset: {fileID: 4900000, guid: d14cbe3c86db08747ab0f75ff32e5c53, type: 3}
+    m_Asset: {fileID: 0}
   chunkSizeInBricks: 128
   maxCellPosition: {x: 1, y: 1, z: 2}
   minCellPosition: {x: -1, y: -1, z: -2}

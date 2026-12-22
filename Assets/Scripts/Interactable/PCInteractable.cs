@@ -4,7 +4,7 @@ public class PCInteractable : MonoBehaviour, IInteractable
 {
     bool givenEffect = false;
     public void OnInteract(GameObject obj, Rat rat)
-    {
+    { 
         if (!givenEffect)
         {
             givenEffect = true;

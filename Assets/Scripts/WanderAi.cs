@@ -41,16 +41,17 @@ public class WanderAi : MonoBehaviour
         }
         else
         {
-            StopAllCoroutines();
+            StopCoroutine(Wander());
             isWandering = false;
         }
     }
 
     IEnumerator Wander()
     {
+        Debug.Log($"Wandering.. {gameObject.name}");
         int rotTime = Random.Range(1, 3);
         int rotateWait = Random.Range(1, 4);
-        int rotateLorR = Random.Range(1, 2);
+        int rotateLorR = Random.Range(1, 3);
         int walkWait = Random.Range(1, 5);
         int walkTime = Random.Range(1, 6);
 
@@ -80,10 +81,17 @@ public class WanderAi : MonoBehaviour
     {
         StartCoroutine(FreezeCoro(duration));
     }
+
     public IEnumerator FreezeCoro(float duration)
     {
         freeze = true;
         yield return new WaitForSeconds(duration);
         freeze = false;
+        isWalking = false;
+        isRotatingLeft = false;
+        isRotatingRight = false;
+        isWandering = false;
+        StartCoroutine(Wander());
+        Debug.Log("Starting the coroutine");
     }
 }
