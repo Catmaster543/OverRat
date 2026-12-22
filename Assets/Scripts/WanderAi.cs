@@ -48,7 +48,6 @@ public class WanderAi : MonoBehaviour
 
     IEnumerator Wander()
     {
-        Debug.Log($"Wandering.. {gameObject.name}");
         int rotTime = Random.Range(1, 3);
         int rotateWait = Random.Range(1, 4);
         int rotateLorR = Random.Range(1, 3);

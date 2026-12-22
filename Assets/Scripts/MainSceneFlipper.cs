@@ -64,6 +64,12 @@ public class MainSceneFlipper : MonoBehaviour
 
     public List<GameObject> spawnedIngredients = new();
 
+    public Coroutine runningTipTextCoroutine;
+
+    bool show = false;
+    float clockedTime;
+    bool clock;
+
     [Header("Sprite references")]
     public Sprite[] effectSprites;
 
@@ -81,7 +87,20 @@ public class MainSceneFlipper : MonoBehaviour
 
     void Update()
     {
-        
+        if (clock)
+        {
+            if (clockedTime >= 1.5f)
+            {
+                infoObj.GetComponent<Animator>().SetTrigger("PopOut");
+                clockedTime = 0;
+                clock = false;
+                showingPickUp = false;
+            }
+            else
+            {
+                clockedTime += Time.deltaTime;
+            }
+        }
     }
 
     public IEnumerator SwitchToMain(bool showTip = false)
@@ -270,33 +289,33 @@ public class MainSceneFlipper : MonoBehaviour
         }
     }
 
-    public IEnumerator ShowPickepUpInfo(GameObject ingredient)
+    public void ShowPickedUpInfo(GameObject ingredient)
     {
-        showingPickUp = true;
-        infoText.text = $"Picked up {ingredient.name}";
-        infoObj.GetComponent<Animator>().SetTrigger("PopUp");
-        yield return new WaitForSeconds(1.5f);
-        infoObj.GetComponent<Animator>().SetTrigger("PopOut");
-        yield return new WaitForSeconds(1);
-        showingPickUp = false;
+        DisplayTipText($"Picked up {ingredient.name}");
     }
 
-    public IEnumerator ShowInfoText(string text)
+    public void DisplayTipText(string text)
     {
-        showingPickUp = true;
         infoText.text = text;
-        infoObj.GetComponent<Animator>().SetTrigger("PopUp");
-        yield return new WaitForSeconds(1.5f);
-        infoObj.GetComponent<Animator>().SetTrigger("PopOut");
-        yield return new WaitForSeconds(1);
-        showingPickUp = false;
+        if (!showingPickUp)
+        {
+            infoObj.GetComponent<Animator>().SetTrigger("PopUp");
+        }
+        showingPickUp = true;
+        clock = true;
+        clockedTime = 0;
+    }
+
+    public void ShowInfoText(string text)
+    {
+        DisplayTipText(text);
     }
 
     public void UpdatePickedUpInfo(GameObject ingredient)
     {
         infoText.text = $"Picked up {ingredient.name}"; ;
     }
-
+    
     public void RespawnPlayer()
     {
         StartCoroutine(RespawnPlayerC());

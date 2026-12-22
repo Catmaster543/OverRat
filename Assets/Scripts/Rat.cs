@@ -147,7 +147,7 @@ public class Rat : MonoBehaviour
                         switcher.collectedIngredients = collectedIngredients;
                         if (!switcher.showingPickUp)
                         {
-                            StartCoroutine(switcher.ShowPickepUpInfo(hit.collider.gameObject));
+                            switcher.ShowPickedUpInfo(hit.collider.gameObject);
                         }
                         else
                         {
@@ -221,7 +221,7 @@ public class Rat : MonoBehaviour
 
     public void ShowTipText(string text)
     {
-        StartCoroutine(switcher.ShowInfoText(text));
+        switcher.ShowInfoText(text);
     }
 
     public void DisableRat()
