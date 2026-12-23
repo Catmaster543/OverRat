@@ -3,7 +3,7 @@ using UnityEngine;
 public class FirstPersonControler : MonoBehaviour
 {
     [Header("Movement Speeds")]
-    [SerializeField] private float walkSpeed = 3.0f;
+    [SerializeField] public float walkSpeed = 3.0f;
     [SerializeField] private float sprintMultiplier = 2.0f;
 
     [Header("Jump Parameters")]

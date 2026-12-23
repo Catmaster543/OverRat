@@ -6,5 +6,5 @@ public interface IEffect
     public string Description { get; }
     public int Level { get; }
     public float costMult { get; }
-    public void UseEffect(ref float totalDamage, GameObject obj);
+    public void UseEffect(Rat rat, ref float totalDamage, GameObject obj);
 }

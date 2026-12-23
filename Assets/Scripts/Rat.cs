@@ -115,7 +115,7 @@ public class Rat : MonoBehaviour
                 #region Infection effects
                 foreach (IEffect effect in effects)
                 {
-                    effect.UseEffect(ref totalDamage, hit.collider.gameObject);
+                    effect.UseEffect(this, ref totalDamage, hit.collider.gameObject);
                 }
                 #endregion
 
