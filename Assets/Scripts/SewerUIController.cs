@@ -67,7 +67,9 @@ public class SewerUIController : MonoBehaviour
                         if (effect2.Name == effect.Name)
                         {
                             Debug.Log($"Player already has {effect}.");
+                            evoButton.MakePurchased();
                             found2 = true;
+                            found = true;
                         }
                     }
                     if (!found2)
@@ -86,7 +88,7 @@ public class SewerUIController : MonoBehaviour
             }
         }
         
-        if (lastButtonController != null)
+        if (lastButtonController != null && !lastButtonController.purchased)
         {
             lastButtonController.DeSelect();
         }
@@ -158,8 +160,8 @@ public class SewerUIController : MonoBehaviour
         }
 
         lastInf = effect.Name;
-        lastEffect = effect;
-        if (lastButtonController != null)
+        lastEffect = effect; 
+        if (lastButtonController != null && !lastButtonController.purchased && !purchase)
         {
             lastButtonController.DeSelect();
         }
@@ -170,6 +172,7 @@ public class SewerUIController : MonoBehaviour
         
         if (obj.TryGetComponent<InfectionEvoButtonController>(out InfectionEvoButtonController buttonController2) && !purchase)
         {
+            Debug.Log($"Selecting {buttonController2} on {buttonController2.gameObject.name}");
             buttonController2.Select();
             lastButtonController = buttonController2;
         }
