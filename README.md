@@ -26,27 +26,32 @@ In this game, you **play as a rat carrying an uknown disease, that will cause th
 - **Antenna cutscene** - don't go near one, it ain't the safest place to be!
 - **Talkable ol'rat ghost NPC** - have a chat with him, you can find him in the sewers.
 - **Game ending conditions and menus for them** - if you run out of lives, you'll get the game over menu. If you manage to bite every person that has been spawned in you win!
+- **Infection Evolution upgrades + their unlocking**
+- **Interactible items & interaction cursor**
+- **Four unique evo upgrades**
 
 ## Latest added features (what was added this update?)
-- **Infection Evolution upgrades**
-  - A **complete overhaul** to the previous boring and plain "upgrade damage & upgrade range" buttons.
-  - Currently three are present in-game, all unlockable
-  - Each does unique thing
-- **Evo upgrades unlocking**
-  - To make it a little more interesting, you first need to complete some sort of action to unlock the evo upgrades
-  - Mostly consist of interacting with things in-game
-  - All three evo upgrades have their own unique way to unlock them
-- **Interactible items & interaction cursor**
-  - Items/objects can now be interacted with, which is how you can unlock the new evo upgrades
-  - Also added the interaction cursor based on feedback; when you can interact with something the cursor changes a little to indicate that you can do so based on feedback from friends
-- **Three unique evo upgrades**
-  - As I've previously stated, I've added three for now, with each having completely unique effects
-- **Brand new evo upgrades UI**  
-  - It's quite barebones and not super good looking, but it's functional after many fixes
-  - Has three different bg sprites for the upgrades, as well as 3 unique sprites for the evo upgrades
-- **Many bugfixes**
-  - Also a decent point here, as I've fixed some serious issues or things that were just annoying, such as fall damage not working sometimes ;)
-- **Aaand much much more!** read through the commits or play to find it all! 
+- **Reworked the pre-game**
+  - It was getting a little bit boring, so I ended up re-writing it like this: instead of a set timer you now have as much time as you want, you just have to return back to the sewers to progress.
+- **Added a new short dialogue-infused cutscene**
+  - Upon returning to the sewers, the short cutscene will be played.
+  - During the cutscene the dialogue window will appear and the cutscene won't progress till you click through the dialogue, which required quite a lot of changes to the original scripts to allow this
+- **A bit of "polishing" of the game map**
+  - Enclosed all of the previously open spaces to make the game feel a little more complete
+  - Added more orientation signs to the map for easier orientation of first time players
+- **Rewrote the random NPC movement** <p/>
+I've gotten quite some complains about this from my friends, so it only made sense for me to finally fix it;
+  - Fixed the NPCs walking through walls/objects
+  - Made the movement look a bit more natural
+  - Made the movement velocity-based instead of the old vector-based logic
+- **Added the 4th evo upgrade, the beehive model & a puddle of honey**
+  - Unlockable through the newly added puddle of honey, found under the beehive, that is on one of the trees
+  - Added a small particle effect of the honey dripping
+- **Huge bugfixes**
+  - **Fixed the evo upgrades UI**
+  - **Fixed the tip text's weird behaviour** (mostly, still tends to mess up sometimes)
+  - **Fixed the freeze spit evo upgrade being far too op**
+  - **& many more!**
 
 ## Planned features
 - Proper models for people
