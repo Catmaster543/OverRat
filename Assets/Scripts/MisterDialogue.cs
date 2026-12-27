@@ -258,6 +258,16 @@ public class Line
     [Header("Choice type settings")]
     public List<Choice> choices = new();
 
+    public Line()
+    {
+
+    }
+
+    public Line(string text)
+    {
+        this.text = text;
+    }
+
     public enum Type
     {
         Line,

@@ -13,5 +13,9 @@ public class HoneyInteractable : MonoBehaviour, IInteractable
             HoneyEffect effect = gameObject.AddComponent<HoneyEffect>();
             rat.switcher.unlockedEffects.Add(effect);
         }
+        else
+        {
+            rat.ShowTipText("Your feet are already sticky enough");
+        }
     }
 }

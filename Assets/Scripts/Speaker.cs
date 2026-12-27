@@ -11,4 +11,14 @@ public class Speaker : MonoBehaviour
     public Line[] lines;
 
     public UnityEvent reaction;
+
+    public Speaker()
+    {
+
+    }
+
+    public Speaker(string name)
+    {
+        this.name = name;
+    }
 }

@@ -2,12 +2,16 @@
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
+using UnityEditor;
 using UnityEngine;
 
 public class PreGameManager : MonoBehaviour
 {
+    [Header("References")]
     public MainSceneFlipper flipper;
     public GameObject playerPrefab;
+
+    [Header("Scene references")]
     public GameObject pregameCanvas;
     public Transform playerSpawn;
     [SerializeField] private TextMeshProUGUI collectTimeText;
@@ -22,9 +26,10 @@ public class PreGameManager : MonoBehaviour
     [SerializeField] private TextMeshProUGUI effect1Text;
     [SerializeField] private TextMeshProUGUI effect1TT;
     public GameObject player;
-
+    [SerializeField] GameObject sewerIntroObj;
+    
     [Header("Settings")]
-    [SerializeField] private float collectTime;
+    //[SerializeField] private float collectTime;
 
     bool tick = false;
 
@@ -35,19 +40,7 @@ public class PreGameManager : MonoBehaviour
 
     void Update()
     {
-        if (tick)
-        {
-            if (collectTime >= 0)
-            {
-                collectTime -= Time.deltaTime;
-                collectTimeText.text = ((int)collectTime).ToString();
-            }
-            else
-            {
-                tick = false;
-                StartCoroutine(BeginIntroCutscene());
-            }
-        }
+        
     }
 
     public void StartThePreGame()
@@ -56,7 +49,6 @@ public class PreGameManager : MonoBehaviour
         collectTimeText.gameObject.SetActive(true);
         infoText.SetActive(true);
         invPanel.SetActive(true);
-        tick = true;
         tpSpot1.SetActive(true);
         flipper.gameStage = Rat.GameStage.PreGame;
         StartCoroutine(flipper.ShowTipWithDelay());
@@ -76,16 +68,12 @@ public class PreGameManager : MonoBehaviour
 
     public void SetResultColors()
     {
-        Debug.Log("Setting result colors");
         List<Color> ingColors = new();
         List<float> ingSmoothness = new();
-
-        Debug.Log($"Flipper collected items has this many rn: {flipper.collectedIngredients.Count}");
 
         foreach (GameObject obj in flipper.collectedIngredients)
         {
             ingColors.Add(obj.GetComponent<Ingredient>().colorEffect);
-            Debug.Log($"Added the color of {obj.name}, the color of it is {obj.GetComponent<Ingredient>().colorEffect}");
             ingSmoothness.Add(obj.GetComponent<Ingredient>().smoothnessEff);
         }
 
@@ -93,7 +81,7 @@ public class PreGameManager : MonoBehaviour
         resultMaterial.SetFloat("_Glossiness", resultObj.GetComponent<InfColorResolver>().MatchUpSmoothness(ingSmoothness));
     }
 
-    IEnumerator BeginIntroCutscene()
+    public IEnumerator BeginIntroCutscene()
     {
         flipper.FadeIn();
         yield return new WaitForSeconds(0.5f);
@@ -131,5 +119,38 @@ public class PreGameManager : MonoBehaviour
 
         damageText.text = $"Damage: {10 + bonusDamage}";
         return bonusDamage;
+    }
+
+    public void PlayIntroSewer()
+    {
+        flipper.HidePlayerUI(1);
+        sewerIntroObj.SetActive(true);
+        flipper.gameStage = Rat.GameStage.PreGame;
+        player.GetComponent<Rat>().DisableRat();
+        player.SetActive(false);
+    }
+
+    public void FinishHover()
+    {
+        Speaker speaker = sewerIntroObj.GetComponent<Speaker>();
+        Line[] lines = new Line[3];
+        lines[0] = new Line("Heeeeloooo aaaagaaaaiiiiin liiiitleeeee ooooooneeeee");
+        lines[0].activeSpeaker = speaker;
+        lines[1] = new Line("Sooooo yooooo'reeeee noooooow fiiiiniiiisheeeed cooooolleeeectiiiing goooodiiiieeees??");
+        lines[1].activeSpeaker = speaker;
+        lines[2] = new Line("Veeeeeryyyyy weeeeeell... leeeeeeet's geeeet cooookiiing!!");
+        lines[2].activeSpeaker = speaker;
+        flipper.gameObject.GetComponent<MisterDialogue>().StartDialogue(lines, speaker);
+    }
+
+    public void IntroCutscene()
+    {
+        sewerIntroObj.SetActive(false);
+        StartCoroutine(BeginIntroCutscene());
+    }
+
+    public void FinishIntroCutscene()
+    {
+        flipper.ShowPlayerUI();
     }
 }

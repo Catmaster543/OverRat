@@ -15,10 +15,6 @@ public class InfectionEvoButtonController : MonoBehaviour
         button = GetComponent<Button>();
         defaultSprite = GetComponent<Button>().image.sprite;
     }
-    void Start()
-    {
-        
-    }
 
     public void Select()
     {
@@ -48,7 +44,6 @@ public class InfectionEvoButtonController : MonoBehaviour
 
     public void MakeAvailable()
     {
-        Debug.Log($"Object made available {gameObject.name}");
         button = GetComponent<Button>();
         defaultSprite = GetComponent<Button>().image.sprite;
 
@@ -58,7 +53,6 @@ public class InfectionEvoButtonController : MonoBehaviour
 
     public void MakePurchased()
     {
-        Debug.Log($"Purchasing {gameObject.name}");
         button = GetComponent<Button>();
 
         button.image.sprite = purchasedSprite;

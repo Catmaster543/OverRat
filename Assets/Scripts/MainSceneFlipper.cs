@@ -14,7 +14,7 @@ public class MainSceneFlipper : MonoBehaviour
     public int playerXp;
 
     [Header("Scene References")]
-    [SerializeField] private PreGameManager preGameManager;
+    [SerializeField] public PreGameManager preGameManager;
     [SerializeField] private GameObject sewerCam;
     [SerializeField] private GameObject playerSpawn;
     [SerializeField] private GameObject sewerUI;
@@ -53,7 +53,6 @@ public class MainSceneFlipper : MonoBehaviour
 
     [Header("Live References")]
     public GameObject currentRat;
-
 
     public List<GameObject> collectedIngredients = new();
 
@@ -359,6 +358,27 @@ public class MainSceneFlipper : MonoBehaviour
         {
             cursor.sprite = regCursorSprite;
         }
+    }
+
+    public void HidePlayerUI(int option)
+    {
+        if (option == 0)
+        {
+            inventoryPanel.SetActive(false);
+            gameUI.SetActive(false);
+        }
+        else if (option == 1)
+        {
+            inventoryPanel.SetActive(false);
+            gameUI.SetActive(false);
+            
+        }
+    }
+
+    public void ShowPlayerUI()
+    {
+        inventoryPanel.SetActive(true);
+        gameUI.SetActive(true);
     }
 
     public void ReturnToMainMenu()

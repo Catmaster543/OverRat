@@ -11,6 +11,7 @@ public class Rat : MonoBehaviour
 {
     public MainSceneFlipper switcher;
     public PreGameManager preGManager;
+    public FirstPersonControler firstPersonControler;
     public float damage;
     public float range;
     public float biteCd;
@@ -47,6 +48,7 @@ public class Rat : MonoBehaviour
         damage = switcher.playerDamage;
         range = switcher.playerRange;
         playerCam = GetComponentInChildren<Camera>();
+        firstPersonControler = GetComponent<FirstPersonControler>();
     }
     void Update()
     {
@@ -228,6 +230,8 @@ public class Rat : MonoBehaviour
     {
         preGManager.gameUi.SetActive(false);
         preGManager.pregameCanvas.SetActive(false);
+        playerCam.gameObject.SetActive(false);
+        firstPersonControler.frozen = true;
     }
 
     public void EnableRat()
@@ -235,6 +239,7 @@ public class Rat : MonoBehaviour
         preGManager.gameUi.SetActive(true);
         preGManager.pregameCanvas.SetActive(true);
         playerCam.gameObject.SetActive(true);
+        firstPersonControler.frozen = false;
     }
 
     public void GiveEffectToAllItems(Effect effect)
