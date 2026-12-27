@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using UnityEditorInternal;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -14,6 +15,13 @@ public class WanderAi : MonoBehaviour
     private bool isWalking = false;
 
     private bool freeze = false;
+
+    Rigidbody rb;
+
+    void Start()
+    {
+        rb = GetComponent<Rigidbody>();
+    }
 
     void Update()
     {
@@ -31,12 +39,11 @@ public class WanderAi : MonoBehaviour
             if (isRotatingLeft == true)
             {
                 //gameObject.GetComponent<Animator>().Play("idle");
-                transform.Rotate(transform.up * Time.deltaTime * -rotSpeed);
+                transform.Rotate(transform.up * Time.deltaTime * - rotSpeed);
             }
             if (isWalking == true)
             {
-                //gameObject.GetComponent<Animator>().Play("waalk");
-                transform.position += transform.forward * moveSpeed * Time.deltaTime;
+                rb.linearVelocity = transform.forward * moveSpeed * Time.deltaTime * 100;
             }
         }
         else
@@ -60,6 +67,7 @@ public class WanderAi : MonoBehaviour
         isWalking = true;
         yield return new WaitForSeconds(walkTime);
         isWalking = false;
+        rb.linearVelocity = Vector3.zero;
         yield return new WaitForSeconds(rotateWait);
         if (rotateLorR == 1)
         {
