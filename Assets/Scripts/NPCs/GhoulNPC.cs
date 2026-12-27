@@ -14,7 +14,7 @@ public class GhoulNPC : MonoBehaviour
         newLines[0].text = pastText;
         newLines[0].activeSpeaker = ghoulSpeaker;
         ghoulSpeaker.lines = newLines;
-        flipper.objectiveText.text = "● Collect ingredients on the surface.";
+        flipper.objectiveText.text = "● Collect ingredients on the surface, then return to the sewers.";
         preGameManager.StartThePreGame();
     }
 }

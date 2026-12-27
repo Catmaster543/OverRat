@@ -14,7 +14,6 @@ public class PreGameManager : MonoBehaviour
     [Header("Scene references")]
     public GameObject pregameCanvas;
     public Transform playerSpawn;
-    [SerializeField] private TextMeshProUGUI collectTimeText;
     [SerializeField] private GameObject lab;
     [SerializeField] public GameObject gameUi;
     [SerializeField] private GameObject resultObj;
@@ -27,11 +26,7 @@ public class PreGameManager : MonoBehaviour
     [SerializeField] private TextMeshProUGUI effect1TT;
     public GameObject player;
     [SerializeField] GameObject sewerIntroObj;
-    
-    [Header("Settings")]
-    //[SerializeField] private float collectTime;
 
-    bool tick = false;
 
     void Start()
     {
@@ -46,7 +41,6 @@ public class PreGameManager : MonoBehaviour
     public void StartThePreGame()
     {
         pregameCanvas.SetActive(true);
-        collectTimeText.gameObject.SetActive(true);
         infoText.SetActive(true);
         invPanel.SetActive(true);
         tpSpot1.SetActive(true);
@@ -85,7 +79,6 @@ public class PreGameManager : MonoBehaviour
     {
         flipper.FadeIn();
         yield return new WaitForSeconds(0.5f);
-        collectTimeText.gameObject.SetActive(false);
         lab.SetActive(true);
         gameUi.SetActive(false);
         player.GetComponent<Rat>().forceKill = true;

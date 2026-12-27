@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 public class GhoulSpawn : MonoBehaviour
 {
@@ -9,6 +9,7 @@ public class GhoulSpawn : MonoBehaviour
         if (other.gameObject.tag == "Player")
         {
             ghoulAnimator.SetTrigger("Appear");
+            GameObject.FindGameObjectWithTag("SceneManager").GetComponent<MainSceneFlipper>().objectiveText.text = "● Talk to the weird blue rat.";
             Destroy(gameObject);
         }
     }
