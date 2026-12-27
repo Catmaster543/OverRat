@@ -145,6 +145,10 @@ public class Rat : MonoBehaviour
                         currentSlot.currentItem = hit.collider.gameObject;
                         currentSlot.UpdateIcon();
                         collectedIngredients.Add(hit.collider.gameObject);
+                        if (hit.collider.gameObject.GetComponent<Ingredient>().isChild)
+                        {
+                            hit.collider.transform.parent.gameObject.SetActive(false);
+                        }
                         hit.collider.gameObject.SetActive(false);
                         switcher.collectedIngredients = collectedIngredients;
                         if (!switcher.showingPickUp)
